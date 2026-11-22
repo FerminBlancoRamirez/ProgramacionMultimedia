@@ -10,19 +10,32 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
+/*
+    TODO
+
+    -¿PARA QUE SIRVE Y POR QUE SE CREA? -> Controla la pantalla principal y une todas las piezas anteriores. Se crea como punto de arranque visual e interaccion con el usuario
+
+    -PARTES CLAVE -> El metodo onCreate, la configuracion del RecyclerView( asignandole un LinearLayout y el AnimeAdapter) y el evento setOnClickListener del boton
+
+    -EJEMPLO SENCILLO -> Es el jefe de la obra que reune los materiales (DataRepository), al trabajador(AnimeAdapter) y el espacio fisico (RecyclerView) para que todo funcione.
+*/
+
 class MainActivity : AppCompatActivity() {
-    /*Declarar instancias globales */
-    private var recycler: RecyclerView? = null
-    private var adapter: AnimeAdapter? = null
-    private var lManager: RecyclerView.LayoutManager? = null
-    private var repositorio: DataRepository? = null
+    private var recycler: RecyclerView? = null // ? Variable global para controlar el RecyclerView
+    private var adapter: AnimeAdapter? = null // ? Variable global para guardar el adaptador
+    private var lManager: RecyclerView.LayoutManager? = null // ? Varaible global para definir como se organizan las tarjetas
+    private var repositorio: DataRepository? = null // ? Variable global para acceder al almacen de datos
 
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        this.enableEdgeToEdge()
-        //AUN NO ESTA
-        setContentView(R.layout.activity_main)
+    override fun onCreate(savedInstanceState: Bundle?) { // ? Primer metodo del ciclo de vida que se ejecuta al abrir la pantalla
+
+        super.onCreate(savedInstanceState) // ? Ejecuta la inicializacion interna obligatoria de Android
+
+        this.enableEdgeToEdge()// ? Extiende el diseño de la app a pantalla completa (por detras de las barras del sistema)
+
+        setContentView(R.layout.activity_main) // ?  Carga la interfaz visual definida
+
+        // ? Añade margenes internos dinamicos al contenedor princial para que la barra de notificaciones o los botones del telefono no tapen la app
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main)
         ) { v: View, insets: WindowInsetsCompat ->
@@ -31,25 +44,34 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // Obtener el Recycler
-        recycler = findViewById(R.id.recyclerView)
-        recycler?.setHasFixedSize(true)
+        recycler = findViewById(R.id.recyclerView) // ? Localiza el RecyclerView en el diseño XML y lo guarda en la variable
 
-        // Usar un administrador para LinearLayout
-        lManager = LinearLayoutManager(this)
-        recycler?.layoutManager = lManager
+        recycler?.setHasFixedSize(true) // ? Mejora el rendimiento indicando que el contenedor de la lista mantendra un tamaño fijo en pantalla
 
-        // Crear un nuevo adaptador
-        repositorio = DataRepository()
-        val animeAdapter = AnimeAdapter(repositorio!!.obtenerListaAnimes())
-        adapter = animeAdapter
-        recycler?.adapter = adapter
+        lManager = LinearLayoutManager(this) // ? Configura una distribucion lineal vertical(una tarjeta debajo de la otra)
 
-        val btnAgregar = findViewById<Button>(R.id.button)
-        btnAgregar.setOnClickListener {
-            val nuevoAnime = Anime(0, "", 0)
-            animeAdapter.addAnime(nuevoAnime)
-            recycler?.scrollToPosition(animeAdapter.itemCount - 1)
+        recycler?.layoutManager = lManager // ? Asigna esa distribucion vertical al RecyclerView
+
+        repositorio = DataRepository() // ? Crea el repositorio, ejecutando su init y cargando los 5 animes iniciales
+
+        val animeAdapter = AnimeAdapter(repositorio!!.obtenerListaAnimes()) // ? Crea el adaptador entregandole la lista del repositorio ("!!" fuerza a Kotlin a tratarla como no nula)
+
+        adapter = animeAdapter // ? Guarda la referencia del adaptador en al variable global.
+
+        recycler?.adapter = adapter // ? Conecta el adaptador con el RecyclerView para que empiece a pintar las tarjetas
+
+        // !_________________________________________________________________________________________________________________________
+        // ! METODO PARA AGREGAR ELEMENTOS A LA LISTA
+
+        val btnAgregar = findViewById<Button>(R.id.button) // ? Localiza el boton en el XML
+
+        btnAgregar.setOnClickListener { // ? Escucha el evento de clic sobre el boton
+
+            val nuevoAnime = Anime(0, "", 0) // ? Crea un objeto "Anime" en blanco
+
+            animeAdapter.addAnime(nuevoAnime) // ? Añade  ese anime vacio al adaptador y actualiza la lista
+
+            recycler?.scrollToPosition(animeAdapter.itemCount - 1) // ? Desplaza el scroll automaticamente hasta el final de la lista para mostrar la tarjeta recien añadida
         }
     }
 }
