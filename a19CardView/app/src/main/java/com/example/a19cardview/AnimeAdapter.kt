@@ -68,9 +68,33 @@ class AnimeAdapter(private val items: MutableList<Anime?>) :
         notifyItemInserted(items.size - 1) // ? Avisa al RecyclerView de que hay un nuevo elemento en la ultima posicion parea que lo dibuje en pantalla.
     }
 
-    class AnimeViewHolder(v: View) : RecyclerView.ViewHolder(v) { // ? Cloase interna que guarda en memoria los elementos visuales de una tarjeta individual.
-        val imagen: ImageView = v.findViewById(R.id.imagen) // ? Enlaza el ImageView del XML con la variable imagen
-        val nombre: TextView = v.findViewById(R.id.nombre) // ? Enlaza el TextView del titulo con la variable nombre
-        val visitas: TextView = v.findViewById(R.id.visitas) // ? Enlaza el TextView de visitas con la variable visitas
+    fun borrarAnime(posicion: Int) {
+        if (posicion in items.indices) { // ? Verifica que la posición siga siendo válida
+
+            items.removeAt(posicion) // ? Elimina el elemento de la lista en memoria
+
+            notifyItemRemoved(posicion) // ? Avisa al RecyclerView para animar el borrado de esa tarjeta
+        }
+    }
+
+    inner class AnimeViewHolder(v: View) : RecyclerView.ViewHolder(v) {
+        val imagen: ImageView = v.findViewById(R.id.imagen)
+        val nombre: TextView = v.findViewById(R.id.nombre)
+        val visitas: TextView = v.findViewById(R.id.visitas)
+
+        init {
+            // ? Detecta la pulsación larga sobre toda la tarjeta (v)
+            v.setOnLongClickListener {
+                val posicion = bindingAdapterPosition // ? Obtiene la posición real de la tarjeta pulsada
+
+                if (posicion != RecyclerView.NO_POSITION) { // ? Evita errores si se pulsa mientras se anima un borrado
+
+                    borrarAnime(posicion) // ? Llama a tu método para eliminarla
+
+                }
+
+                true // ? Indica que el evento ya se ha gestionado
+            }
+        }
     }
 }
