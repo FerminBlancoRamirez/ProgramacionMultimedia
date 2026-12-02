@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "527582272048",
+    "project_id": "primer-programa-cb618",
+    "storage_bucket": "primer-programa-cb618.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:527582272048:android:f70ca760ff46a63006ebf5",
+        "android_client_info": {
+          "package_name": "Primer.Programa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-7v97ff7KBQCjWO8vaLy1qcuXMEAx_C4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:527582272048:android:e0456cff17e332e706ebf5",
+        "android_client_info": {
+          "package_name": "com.example.a21miprimerfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-7v97ff7KBQCjWO8vaLy1qcuXMEAx_C4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
